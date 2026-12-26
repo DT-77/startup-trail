@@ -1,0 +1,34 @@
+{
+    "Made":  "2026-12-19T09:30:00",
+    "Admin":  true,
+    "Items":  [
+                  {
+                      "Item":  "Startup entry | HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run | OneDrive",
+                      "Print":  "cfaab5d9838d3a992eda324adf3d81e7697a1f65c91653aff5fa7140dd4cd6ac"
+                  },
+                  {
+                      "Item":  "Startup entry | HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run | SecurityHealth",
+                      "Print":  "faeb27ed7b34a82db4f9796ea3846935f0e160f048efe033b5d5e3441bb8dbc9"
+                  },
+                  {
+                      "Item":  "Sign-in setting | HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon | Shell",
+                      "Print":  "7592a3326e8f8297547f8c170b96b8aa8f5234027fd76593841a6574f098759c"
+                  },
+                  {
+                      "Item":  "Sign-in setting | HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon | Userinit",
+                      "Print":  "f05a790df2161158f0cac52c50b19211804d4116a28632396b3b58ab4bf33173"
+                  },
+                  {
+                      "Item":  "Scheduled task | Task Scheduler | \\Office IT\\Weekly report",
+                      "Print":  "6baca0092d1f0f739e0ebf48b7e43b186309e09066cc9ffa36e917f2359fcaf6"
+                  },
+                  {
+                      "Item":  "Variable | HKCU\\Environment | TEMP",
+                      "Print":  "d2b790dfe9a66af532606f6cce0310dbbf6204c94a71c1f752df291d86a91a70"
+                  },
+                  {
+                      "Item":  "Variable | HKCU\\Environment | Path",
+                      "Print":  "f7259e30124caf30423100d69b19663357768054a5054a44166f4b4224b69ca9"
+                  }
+              ]
+}
