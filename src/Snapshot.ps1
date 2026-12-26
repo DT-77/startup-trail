@@ -7,10 +7,13 @@ function Get-Fingerprint ([string]$Text) {
     finally { $sha.Dispose() }
 }
 
-# Everything that was read, as "where it is" and "what it looks like".
+# Programs that run now and typed commands change all the time, so they are left out.
+$NotKept = 'Running program', 'Typed command', 'PowerShell history', 'Log'
+
+# Everything that starts with the PC, as "where it is" and "what it looks like".
 function Get-Print ($Reading) {
     $prints = [ordered]@{}
-    foreach ($entry in $Reading.Entries) { $prints["$($entry.Kind) | $($entry.Place) | $($entry.Name)"] = Get-Fingerprint $entry.Command }
+    foreach ($entry in $Reading.Entries | Where-Object Kind -notin $NotKept) { $prints["$($entry.Kind) | $($entry.Place) | $($entry.Name)"] = Get-Fingerprint "$($entry.Command)$($entry.Script)$($entry.Detail)" }
     foreach ($variable in $Reading.Variables) { $prints["Variable | $($variable.Place) | $($variable.Name)"] = Get-Fingerprint $variable.Value }
     $prints
 }

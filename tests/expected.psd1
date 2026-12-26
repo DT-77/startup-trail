@@ -26,8 +26,41 @@
         'Downloads its script at every start'            = 'Alarm, not read'
         'XOR with the number somewhere else'             = 'Look closer, not read'
         'Words put in order with -f'                     = 'Look closer, read'
-        'A script file in a normal folder'               = 'Missed, not read'
-        'A program file with a harmless name'            = 'Missed, not read'
+        'A script in a folder for everybody'             = 'Look closer, not read'
+        'A program file with a harmless name'            = 'Missed, not read'      # with a file on the disk, the signature counts too
+    }
+    Places = @{
+        'Unsigned program that starts by itself'         = 'Look closer'
+        'Unsigned program in a temporary folder'         = 'Alarm'
+        'Program whose signature is broken'              = 'Look closer'
+        'svchost.exe in the wrong folder'                = 'Alarm'
+        'Picture that is really a program'               = 'Alarm'
+        'Tool of Windows that is suddenly online'        = 'Look closer'
+        'Stealer that names browsers and a chat bot'     = 'Alarm'
+        'Script that reads the keyboard'                 = 'Alarm'
+        'Browser that lets others read it'               = 'Look closer'
+        'Python from a made-up folder, without a window' = 'Alarm'
+        'DLL straight from another computer'             = 'Look closer'
+        'Hidden list called WMI'                         = 'Alarm'
+        'Stand-in for the sticky keys program'           = 'Look closer'
+        'Shortcut that hides its command'                = 'Alarm'
+        'Fake robot check in the Run box'                = 'Alarm'
+        'Pasted download in the address bar'             = 'Alarm'
+        'Fake robot check in PowerShell'                 = 'Alarm'
+        'Tells the antivirus to look away'               = 'Look closer'
+        'Wipes the logs'                                 = 'Look closer'
+        'Back door in the PowerShell profile'            = 'Alarm'
+    }
+    Normal = @{
+        'Signed setup program in a temporary folder'       = 'Normal'
+        'Unsigned game'                                    = 'Normal'
+        'Unsigned game that is online'                     = 'Look closer'
+        'Signed program with a settings script'            = 'Normal'
+        'Zip file from Downloads on the desktop'           = 'Normal'
+        'Folder that was typed in the address bar'         = 'Normal'
+        'Installer from the internet, typed in PowerShell' = 'Look closer'
+        'Own script, typed in PowerShell'                  = 'Normal'
+        'Helper of an app with a scrambled command'        = 'Look closer'
     }
     Innocent = @{
         'OneDrive'                               = 'Normal'

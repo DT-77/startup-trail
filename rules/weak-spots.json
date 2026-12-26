@@ -1,0 +1,23 @@
+{
+  "about": "Holes that malware uses to get in or to become administrator, as far as a version number can show them. 'exploited' means that the hole is in the CISA list of Known Exploited Vulnerabilities (list of 23 December 2026).",
+  "checked": "2026-12-26",
+  "oldAfterDays": 45,
+  "windows": [
+    { "name": "^WinRAR", "product": "WinRAR", "below": "7.13", "cve": "CVE-2025-8088", "exploited": true,
+      "says": "A prepared archive can put a program into the Startup folder while it is unpacked." },
+    { "name": "^7-Zip", "product": "7-Zip", "below": "25.0", "cve": "CVE-2025-11001", "exploited": false,
+      "says": "A prepared archive can write outside its own folder." },
+    { "name": "^Notepad\\+\\+", "product": "Notepad++", "below": "8.8.9", "cve": "CVE-2025-15556", "exploited": true,
+      "says": "Its updater did not check what it downloaded, so somebody in between could send malware instead." }
+  ],
+  "linuxPackages": [
+    { "name": "^linux-(image|generic|modules)|^kernel(-core)?$", "product": "Linux kernel", "cve": "CVE-2026-31431", "exploited": true,
+      "says": "An update is waiting. A hole in the kernel can make any user administrator, as Copy Fail did in 2026." },
+    { "name": "^sudo$", "product": "sudo", "cve": "CVE-2025-32463", "exploited": true,
+      "says": "An update is waiting. A hole in sudo can make any user administrator, as one did in 2025." },
+    { "name": "telnetd$", "product": "telnetd", "cve": "CVE-2026-24061", "exploited": true,
+      "says": "An update is waiting. A hole in 2026 let anybody sign in as administrator without a password." }
+  ],
+  "xz": { "bad": "^5\\.6\\.[01]([^0-9]|$)", "cve": "CVE-2024-3094", "exploited": false,
+      "says": "This version of xz was shipped with a back door inside." }
+}

@@ -1,3 +1,5 @@
 # Reports and snapshots describe a real PC, so they never go into Git.
 reports/
 /snapshot.json
+/snapshot-linux.json
+__pycache__/

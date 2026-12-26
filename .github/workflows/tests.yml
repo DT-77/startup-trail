@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  samples:
+  windows-samples:
     strategy:
       fail-fast: false
       matrix:
@@ -25,7 +25,7 @@ jobs:
         shell: powershell
         run: .\tests\Run-Tests.ps1
 
-  planted: # the machine is thrown away afterwards
+  windows-planted: # the machine is thrown away afterwards
     runs-on: windows-2025
     timeout-minutes: 10
     steps:
@@ -35,3 +35,19 @@ jobs:
       - name: A harmless script in the real startup places
         shell: powershell
         run: .\tests\Plant-On-GitHub.ps1
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Made-up samples
+        run: python3 -B tests/run_tests_linux.py
+      - name: Harmless things in the real startup places
+        run: python3 -B tests/plant_on_github.py

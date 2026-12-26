@@ -1,0 +1,17 @@
+body { font: 16px/1.55 "Segoe UI", system-ui, sans-serif; color: #1c2430; background: #fff; max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 4px 0 8px; }
+h2 { font-size: 21px; margin: 36px 0 10px; }
+h3 { font-size: 18px; margin: 0 0 4px; overflow-wrap: anywhere; }
+h4 { font-size: 15px; margin: 16px 0 4px; }
+p { margin: 6px 0; overflow-wrap: anywhere; }
+ul, ol { margin: 6px 0; padding-left: 22px; }
+li { margin: 4px 0; overflow-wrap: anywhere; }
+a { color: #1a56c4; }
+.quiet, li small { color: #56616f; font-size: 14px; }
+.top { color: #1a56c4; font-weight: 600; margin: 0; }
+article { border: 1px solid #d5dce6; border-left: 5px solid #1a56c4; border-radius: 6px; padding: 16px 18px; margin: 14px 0; }
+article.look { border-left-color: #a9bfe6; }
+h3 em { font-style: normal; font-size: 13px; padding: 2px 8px; border-radius: 4px; margin-right: 6px; background: #e8effb; color: #1a56c4; vertical-align: 2px; }
+.alarm h3 em { background: #1a56c4; color: #fff; }
+pre { font: 13px/1.5 Consolas, "DejaVu Sans Mono", monospace; background: #f3f6fb; border-radius: 4px; padding: 8px 10px; margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font: 14px Consolas, "DejaVu Sans Mono", monospace; background: #f3f6fb; padding: 1px 4px; border-radius: 3px; }

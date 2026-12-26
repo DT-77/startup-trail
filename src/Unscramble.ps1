@@ -6,12 +6,12 @@ $Patience = [TimeSpan]::FromSeconds(2)
 
 # Every place where a pattern fits. Stops after two seconds, so that a text made to be slow can't hang the check.
 function Find-All ([string]$Text, [string]$Pattern) {
-    try { [regex]::new($Pattern, 'IgnoreCase', $Patience).Matches($Text) | Select-Object -First 200 }
+    try { [regex]::new($Pattern, 'IgnoreCase, Multiline', $Patience).Matches($Text) | Select-Object -First 200 }
     catch { Write-Warning 'One text took too long to search, so part of it was skipped.' }
 }
 
 function Test-Pattern ([string]$Text, [string]$Pattern) {
-    try { [regex]::IsMatch($Text, $Pattern, 'IgnoreCase', $Patience) }
+    try { [regex]::IsMatch($Text, $Pattern, 'IgnoreCase, Multiline', $Patience) }
     catch { Write-Warning 'One text took too long to search, so part of it was skipped.'; $false }
 }
 
@@ -23,20 +23,7 @@ function Get-PlainForm ([string]$Text) {
 }
 
 # Does this look like code that somebody could run? A path such as C:\Windows\WindowsPowerShell does not.
-function Test-Code ([string]$Text) {
-    $words = @(
-        '\b(powershell|pwsh)(\.exe)?["'']?\s+[-/"''&{$(]'
-        '\bcmd(\.exe)?["'']?\s+/[a-z]\b'
-        '\b(mshta|wscript|cscript|rundll32|regsvr32)(\.exe)?["'']?\s+\S'
-        '\b(invoke|start|new|get|set|write|add|out|import)-[a-z]{3,}'
-        '(?<![\w\\/.-])(iex|iwr|irm|saps)(?![\w\\/.])'
-        '\[(system\.|convert\]|char\]|byte\[|text\.|reflection\.|io\.|environment\]|scriptblock\]|activator\])'
-        '\$\w+\s*=\s*\S'
-        '\bfunction\s+[\w-]+\s*[({]'
-        '\b(createobject|activexobject)\s*\('
-    ) -join '|'
-    Test-Pattern (Get-PlainForm $Text) $words
-}
+function Test-Code ([string]$Text) { Test-Pattern (Get-PlainForm $Text) $Rules.code.windows }
 
 # Bytes to text. Gives nothing if the result is not at least 95% normal letters, because then it was not text.
 function ConvertTo-Readable ([byte[]]$Bytes) {

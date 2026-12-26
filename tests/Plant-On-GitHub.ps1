@@ -57,4 +57,13 @@ Start-Sleep -Seconds 1
 $after = Invoke-Check
 Test-That 'The alarm is gone again'  ($after.Code -eq $before.Code)
 Test-That 'Nothing is new or gone'   ($after.Page -match 'Nothing is different')
+
+Write-Host 'Daily check'
+& "$root\Set-DailyCheck.ps1" -On
+$task = Get-ScheduledTask 'Startup trail daily check'
+Test-That 'It is in the list of scheduled tasks' ($task.Actions[0].Arguments -match 'Check-Startup\.ps1" -Quiet$')
+Start-Sleep -Seconds 1
+Test-That 'The checker knows its own daily check' ((Invoke-Check).Code -eq $before.Code)
+& "$root\Set-DailyCheck.ps1" -Off
+Test-That 'It can be turned off again' (-not (Get-ScheduledTask 'Startup trail daily check' -ErrorAction SilentlyContinue))
 exit $(if ($script:wrong) { 1 } else { 0 })
